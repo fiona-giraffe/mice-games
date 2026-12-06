@@ -24,8 +24,9 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--header)}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:100%;
+body{margin:0;height:100%;
   background:var(--bg);color:var(--text);font-family:"Barlow","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.5}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -181,6 +182,7 @@ dialog p{margin:0 0 10px}
 </style>
 </head>
 <body>
+<div id="app">
 <header class="top">
   <button class="navbtn gamesbtn" id="gamesbtn" aria-expanded="false" aria-controls="side">Games</button>
   <div class="brand">MICE <i>Library</i></div>
@@ -198,6 +200,24 @@ dialog p{margin:0 0 10px}
   <main class="main" id="main" tabindex="-1"></main>
 </div>
 
+</div>
+<script>
+/* top-bar controls: independent of the main script, plus an on-screen error notice */
+(function(){
+  var d=document;
+  function g(i){return d.getElementById(i)}
+  g("sourcesbtn").addEventListener("click",function(){location.hash="sources"});
+  g("gamesbtn").addEventListener("click",function(){var sd=g("side");var o=sd.classList.toggle("open");this.setAttribute("aria-expanded",String(o))});
+  g("themebtn").addEventListener("click",function(){var r=d.documentElement;r.setAttribute("data-theme",r.getAttribute("data-theme")==="light"?"dark":"light")});
+  window.addEventListener("error",function(e){
+    if(e.target&&e.target!==window)return;
+    var b=d.createElement("div");
+    b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#7a1f1f;color:#fff;padding:10px 12px;border-radius:4px;font:13px/1.4 system-ui,sans-serif";
+    b.textContent="Script error: "+e.message+(e.lineno?" (line "+e.lineno+")":"");
+    d.body.appendChild(b);
+  });
+})();
+</script>
 <script>
 const ELS = ["milieu","idea","character","event"];
 const E = {
@@ -678,12 +698,6 @@ main.addEventListener("change", e=>{
 });
 $("#q").addEventListener("input", renderList);
 $("#homebtn").addEventListener("click", ()=>{ if(location.hash){ location.hash = ""; history.replaceState(null,"",location.pathname+location.search); route(); } else route(); });
-$("#sourcesbtn").addEventListener("click", ()=>{ location.hash = "sources"; });
-$("#gamesbtn").addEventListener("click", ()=>{ const o = side.classList.toggle("open"); $("#gamesbtn").setAttribute("aria-expanded", String(o)); });
-$("#themebtn").addEventListener("click", ()=>{
-  const r = document.documentElement;
-  r.dataset.theme = r.dataset.theme==="light" ? "dark" : "light";
-});
 route();
 </script>
 </body>
