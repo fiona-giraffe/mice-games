@@ -31,13 +31,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* top bar */
-.top{display:flex;align-items:center;gap:6px;height:48px;padding:0 12px;background:var(--header);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:6px;height:48px;min-height:48px;flex:none;box-sizing:border-box;overflow:hidden;padding:0 12px;background:var(--header);border-bottom:1px solid var(--line)}
 .brand{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:23px;letter-spacing:.02em;margin-right:14px;white-space:nowrap}
 .brand i{font-style:normal;color:var(--accent)}
-.navbtn{background:none;border:0;padding:8px 10px;border-radius:3px;font-weight:500;color:var(--muted)}
+.navbtn{white-space:nowrap;flex:none;line-height:1.2;background:none;border:0;padding:8px 10px;border-radius:3px;font-weight:500;color:var(--muted)}
 .navbtn:hover,.navbtn[aria-current="page"]{color:var(--text);background:var(--panel2)}
 .spacer{flex:1}
 .gamesbtn{display:none}
+.sh{display:none}
 
 /* shell */
 .shell{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:0}
@@ -170,7 +171,11 @@ dialog p{margin:0 0 10px}
   .side.open{transform:none}
   .cols{grid-template-columns:100%}
   .cmpgrid{grid-template-columns:100%}
-  .brand{margin-right:4px;font-size:20px}
+  .brand{margin-right:2px;font-size:18px}
+  .lh{display:none}
+  .sh{display:inline}
+  .navbtn{padding:8px 6px;font-size:14px}
+  .top{gap:2px;padding:0 8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
@@ -179,7 +184,7 @@ dialog p{margin:0 0 10px}
 <header class="top">
   <button class="navbtn gamesbtn" id="gamesbtn" aria-expanded="false" aria-controls="side">Games</button>
   <div class="brand">MICE <i>Library</i></div>
-  <button class="navbtn" id="homebtn" aria-current="page">Library home</button>
+  <button class="navbtn" id="homebtn" aria-current="page"><span class="lh">Library home</span><span class="sh">Home</span></button>
   <button class="navbtn" id="sourcesbtn">Sources</button>
   <div class="spacer"></div>
   <button class="navbtn" id="themebtn" aria-label="Switch between light and dark theme">Theme</button>
